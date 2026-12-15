@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="ej3.js"></script>
+  </head>
+  <body>
+    <script>
+      let impresora1 = new Impresora("HP", "Oficina", true);
+      let impresora2 = new Impresora("Canon", "Sala", false);
+      let impresora3 = new Impresora("Epson", "Laboratorio", true);
+      console.log(impresora1.mostrarInformacion());
+      console.log(impresora2.mostrarInformacion());
+      console.log(impresora3.mostrarInformacion());
+      console.log(impresora1.imprimirDocumento("Documento1", 5));
+      console.log(impresora2.imprimirDocumento("Documento2", 3));
+      console.log(impresora3.imprimirDocumento("Documento3", 10));
+      const impresoraExterna = {
+        modelo: "Epson EcoTank",
+        ubicacion: "Biblioteca",
+        color: true,
+      };
+      let impextrninfo =
+        Impresora.prototype.mostrarInformacion.call(impresoraExterna);
+      let impextrnprint = Impresora.prototype.imprimirDocumento.apply(
+        impresoraExterna,
+        ["Documento4", 7],
+      );
+      console.log(impextrninfo);
+      console.log(impextrnprint);
+
+      //C) Por que al sacar los métodos del constructor se pueden utilizar con objetos que no fueron creados con el constructor, usando call o apply.
+      //D) No es adecuado definir los metodos mediante funciones de flecha porque las funciones de flecha no tienen su propio this, lo que puede causar problemas al intentar acceder a las propiedades del objeto.
+    </script>
+  </body>
+</html>

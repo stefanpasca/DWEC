@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="estilo.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="formulario">
+      <form>
+        <div class="eleccion">
+          <input type="radio" id="opt1" name="eleccion" value="a" checked />
+          <label for="opt1">DNI</label>
+
+          <input type="radio" id="opt2" name="eleccion" value="b" />
+          <label for="opt2">NIE</label>
+          <br />
+        </div>
+        <div class="documento">
+          <label for="documento">Documento de identidad:</label>
+          <input type="text" id="documento" name="documento" required />
+        </div>
+        <button
+          onclick="
+            mostrarResultado();
+            return false;
+          "
+          type="submit"
+        >
+          Enviar
+        </button>
+      </form>
+      <p id="mensaje"></p>
+    </div>
+  </body>
+  <script src="dni.js"></script>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="ej1.js"></script>
+  </head>
+  <body>
+    <script>
+      console.log(registrarIncidencia("No funciona el teclado"));
+      console.log(registrarIncidencia("Error de conexión", "Alta"));
+      console.log(
+        registrarIncidencia("Fallo de impresión", "Baja", "Administración"),
+      );
+
+      console.log(
+        registrarLote(
+          "No funciona el ratón",
+          "Monitor no enciende",
+          "Pantallazo azul",
+        ),
+      );
+
+      const incidenciasAula1 = ["Teclado averiado", "Error de conexión"];
+      const incidenciasAula2 = ["Monitor apagado", "Ratón defectuoso"];
+      let arrayCombinado = [...incidenciasAula1, ...incidenciasAula2];
+      let copiaAmpliada = [...arrayCombinado, "Fallo de sonido"];
+      const resultado1 = registrarPorDepartamento(
+        "Informática",
+        ...arrayCombinado,
+      );
+      const resultado2 = registrarPorDepartamento(
+        "Informática",
+        ...copiaAmpliada,
+      );
+      console.log("Combinadas (4):", resultado1);
+      console.log("Ampliadas (5):", resultado2);
+      console.log("Aula 1 original:", incidenciasAula1);
+      console.log("Aula 2 original:", incidenciasAula2);
+      console.log("Combinado sin cambios:", arrayCombinado);
+    </script>
+  </body>
+</html>

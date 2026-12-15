@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="ej2.js"></script>
+  </head>
+  <body>
+    <script>
+      let configuracionPersonalizada = personalizarConfiguracion(
+        configuracionBase,
+        preferenciasUsuario,
+      );
+      console.log(configuracionPersonalizada);
+      let perfilesCombinados = combinarPerfiles(
+        configuracionBase,
+        preferenciasUsuario,
+        { idioma: "en" },
+      );
+      console.log(perfilesCombinados);
+      perfilesCombinados = desactivarNotificaciones(perfilesCombinados);
+      console.log(perfilesCombinados);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f0f0f0;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(4, 60px);
+  grid-gap: 5px;
+}
+
+button.cell {
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  cursor: pointer;
+  background-color: #ccc;
+  border: 2px solid #999;
+  border-radius: 6px;
+  outline: none;
+  transition: background 0.2s;
+}
+
+button.cell:hover {
+  background-color: #bbb;
+}
+
+button.cell:disabled {
+  background-color: #eee;
+  cursor: default;
+  font-weight: bold;
+}
+
+/* Colores de los números (opcional, se puede manejar desde JS) */
+button.cell:disabled[data-number="1"] { color: blue; }
+button.cell:disabled[data-number="2"] { color: green; }
+button.cell:disabled[data-number="3"] { color: red; }
+button.cell:disabled[data-number="4"] { color: darkblue; }
+button.cell:disabled[data-number="5"] { color: brown; }
+button.cell:disabled[data-number="6"] { color: cyan; }
+button.cell:disabled[data-number="7"] { color: black; }
+button.cell:disabled[data-number="8"] { color: gray; }
+
+/* Mina */
+button.cell.mine {
+  background-color: red;
+  color: white;
+}
+
